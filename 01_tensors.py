@@ -9,5 +9,5 @@ print("First row:", x[0, :])
 
 # TODO: Replace None with an indexing expression that takes the second column.
 # Hint: ':' selects all entries along an axis. Indices start at 0.
-second_column = None
+second_column = x[:, 1]
 print("Second column:", second_column)
