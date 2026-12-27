@@ -7,3 +7,4 @@ Small hands-on exercises for learning PyTorch.
 - [03. Tensor Shapes](03_tensor_shapes.py) — Reshape and transpose tensors to split and reassemble attention heads.
 - [04. Data Loading](04_data_loading.py) — Build a custom `Dataset` and group samples into batches with `DataLoader`.
 - [05. Transforms](05_transforms.py) — Scale grayscale pixels, add a channel dimension, and transform labels.
+- [06. Build Model](06_build_model.py) — Build a small image classifier with `nn.Module`, linear layers, and ReLU.
