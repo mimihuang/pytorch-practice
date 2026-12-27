@@ -8,3 +8,4 @@ Small hands-on exercises for learning PyTorch.
 - [04. Data Loading](04_data_loading.py) — Build a custom `Dataset` and group samples into batches with `DataLoader`.
 - [05. Transforms](05_transforms.py) — Scale grayscale pixels, add a channel dimension, and transform labels.
 - [06. Build Model](06_build_model.py) — Build a small image classifier with `nn.Module`, linear layers, and ReLU.
+- [07. Autograd](07_autograd.py) — Compute gradients with `backward()` and apply one gradient descent update by hand.
