@@ -11,3 +11,4 @@ Small hands-on exercises for learning PyTorch.
 - [07. Autograd](07_autograd.py) — Compute gradients with `backward()` and apply one gradient descent update by hand.
 - [08. Training Loop](08_training_loop.py) — Train a classifier with mini-batches and SGD, then measure test accuracy.
 - [09. Save and Load](09_save_load.py) — Verify restored predictions, then run the [separate training and inference example](09_save_load/).
+- [10. Fashion-MNIST Capstone](10_fashion_mnist/) — Train and evaluate a clothing classifier, then save and reload it for prediction.
