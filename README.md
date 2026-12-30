@@ -2,6 +2,8 @@
 
 Small hands-on exercises for learning PyTorch.
 
+[Student edition](student-edition/) · [Lecture notes (PDF)](student-edition/PyTorch-Student-Edition.pdf) · [Full course (ZIP)](student-edition/PyTorch-Student-Edition.zip) · [Colab notebook](student-edition/Start-Here.ipynb)
+
 - [01. Tensors](01_tensors.py) — Read tensor shapes and select rows and columns.
 - [02. Batch Logits](02_batch_logits.py) — Compute class scores with matrix multiplication and broadcasting, then predict with `argmax`.
 - [03. Tensor Shapes](03_tensor_shapes.py) — Reshape and transpose tensors to split and reassemble attention heads.

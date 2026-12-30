@@ -1,0 +1,7 @@
+/practice/10_fashion_mnist/data/
+/practice/10_fashion_mnist/*.png
+/practice/10_fashion_mnist/*.csv
+/practice/10_fashion_mnist/*.pt
+/practice/checkpoints/
+/practice/09_save_load/checkpoints/
+.ipynb_checkpoints/
