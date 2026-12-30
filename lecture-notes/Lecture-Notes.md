@@ -27,7 +27,7 @@ PyTorch is a Python library for computing with arrays called **tensors**. It can
 
 ### Get the course files
 
-If you received **the full package**, keep `PyTorch-Student-Edition.zip` and extract a copy. Open the `PyTorch-Student` folder. It includes these notes, the practice programs, Fashion-MNIST data and a reference training run. You can work without a GitHub account.
+If you received **the full package**, keep `PyTorch-Basic-lecturenote.zip` and extract a copy. Open the `PyTorch-Basic-lecturenote` folder. It includes these notes, the practice programs, Fashion-MNIST data and a reference training run. You can work without a GitHub account.
 
 If you received **only this PDF**, use a desktop PDF reader's Attachments panel to save `practice.zip`. Extract it. The smaller archive includes the same programs and notebook. Chapter 10 downloads the images on first use. If your viewer hides attachments, try a desktop reader or ask for the full course ZIP.
 
@@ -105,7 +105,7 @@ Colab runs Python on a remote computer. Keep the original course ZIP and the not
 
 **1. Open the notebook.** Visit [Google Colab](https://colab.research.google.com/). Choose **File**, then **Upload notebook** and open `Start-Here.ipynb` from the folder containing `Lecture-Notes.md`. Save a copy of the notebook in your Drive if you want to keep your edits.
 
-**2. Load your course files.** Run the first code cell with Shift+Enter. When prompted, select one original ZIP, either `PyTorch-Student-Edition.zip` or `practice.zip`. The cell extracts it into a temporary folder and switches to `practice`. It prints the package versions. Use Colab's preinstalled packages. Their versions can differ from the local setup.
+**2. Load your course files.** Run the first code cell with Shift+Enter. When prompted, select one original ZIP, either `PyTorch-Basic-lecturenote.zip` or `practice.zip`. The cell extracts it into a temporary folder and switches to `practice`. It prints the package versions. Use Colab's preinstalled packages. Their versions can differ from the local setup.
 
 **3. Check the first script.** Run the next cell. Look for `Shape: torch.Size([2, 3])`. The notebook runs the same scripts as the terminal instructions in the book. In a new Colab code cell, prefix a terminal command with an exclamation mark.
 
@@ -978,7 +978,7 @@ python 10_fashion_mnist/plot_history.py
 python 10_fashion_mnist/predict.py --index 1
 ```
 
-The full student ZIP includes the four original compressed data files. TorchVision checks the archives and extracts them on first use. If you have only the PDF attachment and the default download fails, run `python appendix_b/prepare_data.py` and retry. That script fetches the archives from the public dataset repository.
+The full lecture notes ZIP includes the four original compressed data files. TorchVision checks the archives and extracts them on first use. If you have only the PDF attachment and the default download fails, run `python appendix_b/prepare_data.py` and retry. That script fetches the archives from the public dataset repository.
 
 The file `data.py` imports `FashionMNIST` from `torchvision.datasets` and `ToTensor` from `torchvision.transforms`. Its `ROOT` points to the data folder beside the script.
 

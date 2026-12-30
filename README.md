@@ -2,7 +2,7 @@
 
 Small hands-on exercises for learning PyTorch.
 
-[Student edition](student-edition/) · [Lecture notes (PDF)](student-edition/PyTorch-Student-Edition.pdf) · [Full course (ZIP)](student-edition/PyTorch-Student-Edition.zip) · [Colab notebook](student-edition/Start-Here.ipynb)
+[Lecture Notes](lecture-notes/) · [PDF](lecture-notes/PyTorch-Basic-lecturenote.pdf) · [Full course (ZIP)](lecture-notes/PyTorch-Basic-lecturenote.zip) · [Colab notebook](lecture-notes/Start-Here.ipynb)
 
 - [01. Tensors](01_tensors.py) — Read tensor shapes and select rows and columns.
 - [02. Batch Logits](02_batch_logits.py) — Compute class scores with matrix multiplication and broadcasting, then predict with `argmax`.
