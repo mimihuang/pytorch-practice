@@ -24,13 +24,11 @@ def main():
 
     # TODO 1: Use torch.save to write model.state_dict() to checkpoint.
     torch.save(model.state_dict(), checkpoint)
-    pass
     if not checkpoint.is_file():
         print("Fill TODO 1 to save the weights.")
         return
 
     # TODO 2: Build a new model with the same architecture.
-    global restored
     restored = nn.Linear(2, 2)
     if restored is None:
         print("Fill TODO 2 to create the new model.")
