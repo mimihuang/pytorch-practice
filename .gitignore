@@ -6,3 +6,4 @@ __pycache__/
 .env.*
 .git-data/
 /checkpoints/
+/09_save_load/checkpoints/
