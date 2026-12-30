@@ -10,3 +10,4 @@ Small hands-on exercises for learning PyTorch.
 - [06. Build Model](06_build_model.py) — Build a small image classifier with `nn.Module`, linear layers, and ReLU.
 - [07. Autograd](07_autograd.py) — Compute gradients with `backward()` and apply one gradient descent update by hand.
 - [08. Training Loop](08_training_loop.py) — Train a classifier with mini-batches and SGD, then measure test accuracy.
+- [09. Save and Load](09_save_load.py) — Save model weights, restore them in a new model, and verify identical predictions.
