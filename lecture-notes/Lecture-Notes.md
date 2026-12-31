@@ -1642,3 +1642,5 @@ The figures use [NumPy](https://numpy.org/) and [Matplotlib](https://matplotlib.
 The exercises use [Python](https://docs.python.org/3/). The setup guide covers [VS Code](https://code.visualstudio.com/docs/python/python-tutorial) and [Google Colab](https://colab.research.google.com/). The [Jupyter](https://jupyter.org/) notebook displays figures with [IPython](https://ipython.org/). The PDF uses [LaTeX](https://www.latex-project.org/) and [Latin Modern](https://ctan.org/pkg/lm). The diagrams use [DejaVu](https://dejavu-fonts.github.io/) type.
 
 Thank you, ChatGPT, for working through the PyTorch exercises with me and helping me write these lecture notes.
+
+If I’ve missed anyone or overlooked a source, please let me know so I can give proper credit.

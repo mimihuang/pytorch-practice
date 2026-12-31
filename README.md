@@ -26,3 +26,5 @@ I started these exercises to prepare for [Stanford CS336](https://cs336.stanford
 See [Appendix D](lecture-notes/Lecture-Notes.md#appendix-d--credits-and-references) for the full references, including [Attention Is All You Need](https://arxiv.org/abs/1706.03762) for the attention-head exercise.
 
 Thank you, ChatGPT, for working through the PyTorch exercises with me and helping me write these lecture notes.
+
+If I’ve missed anyone or overlooked a source, please let me know so I can give proper credit.
