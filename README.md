@@ -27,4 +27,24 @@ See [Appendix D](lecture-notes/Lecture-Notes.md#appendix-d--credits-and-referenc
 
 Thank you, ChatGPT, for working through the PyTorch exercises with me and helping me write these lecture notes.
 
+## The Last Train
+
+Houtong, Taiwan, 1934. You’re Miso, a station cat with Grandpa’s birthday present tucked under one paw. The ticket office door has locked behind you. Can you solve ten PyTorch puzzles, piece together the door code from your ticket stubs and catch the last train to Ruifang?
+
+**[Download the game (ZIP)](the-last-train/The-Last-Train-Houtong.zip?raw=true)** · [How to play](the-last-train/) · [Bonus coding exercise](the-last-train/training_mission.py)
+
+Unzip the folder and open `The-Last-Train-Houtong.html` in a browser. You can play offline without installing Python. Each trip draws one puzzle from each chapter of the [lecture notes](lecture-notes/). Choose **New trip** to track your progress through all 100 puzzles.
+
+![Miso’s first puzzle in The Last Train, with four clues on a railway print and a PyTorch tensor slicing challenge](the-last-train/preview.png)
+
+### Artwork and photograph
+
+The two Japanese woodblock prints show the railway at Takanawa in Tokyo. [The Metropolitan Museum of Art](https://www.metmuseum.org/hubs/open-access) makes both public-domain images available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- **Ticket office** — Tsukioka Yoshitoshi, [*Illustration of Steam Locomotive Tracks at Takanawa*, from *Famous Places in Tokyo*](https://www.metmuseum.org/art/collection/search/73551), 1872.
+- **Grandpa’s gift** — Utagawa Kuniteru, [*Illustration of a Steam Locomotive Running on the Takanawa Railroad in Tokyo*](https://www.metmuseum.org/art/collection/search/55340), ca. 1873.
+- **Miso’s portrait** — [*Orange and white cat at Houtong Cat Village February 2026*](https://commons.wikimedia.org/wiki/File:Orange_and_white_cat_at_Houtong_Cat_Village_February_2026.jpg), photograph © [4300streetcar](https://commons.wikimedia.org/wiki/User:4300streetcar) via Wikimedia Commons, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game and screenshot use a circular crop of the photograph.
+
+[Full image credits and railway history](the-last-train/Art-and-Sources.md) · [Font licenses](the-last-train/Font-Licenses.txt)
+
 If I’ve missed anyone or overlooked a source, please let me know so I can give proper credit.
