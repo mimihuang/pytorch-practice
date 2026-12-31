@@ -33,7 +33,7 @@ Houtong, Taiwan, 1934. You’re Miso, a station cat with Grandpa’s birthday pr
 
 **[Play online](https://mimihuang.github.io/pytorch-practice/)** · [Download for offline play (ZIP)](the-last-train/The-Last-Train-Houtong.zip?raw=true) · [How to play](the-last-train/) · [Bonus coding exercise](the-last-train/training_mission.py)
 
-Play for free in your browser. You don’t need an account or a Python installation. Each trip draws one puzzle from each chapter of the [lecture notes](lecture-notes/PyTorch-Basic-lecturenote.pdf). Choose **New trip** to track your progress through all 100 puzzles.
+Play for free in your browser. You don’t need an account or a Python installation. Each game draws ten puzzles, one from each chapter of the [lecture notes](lecture-notes/PyTorch-Basic-lecturenote.pdf). When you reach Ruifang, check your results and choose **Play again** for a fresh set.
 
 [![Miso’s first puzzle in The Last Train, with four clues on a railway print and a PyTorch tensor slicing challenge](the-last-train/preview.png)](https://mimihuang.github.io/pytorch-practice/)
 

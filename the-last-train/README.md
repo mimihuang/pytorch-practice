@@ -17,13 +17,13 @@ Select **Read Aunt Mei’s letter** below the print. Look for a new envelope fro
 
 Use A through D to choose an answer, Enter to confirm and H for a hint. In the ordering puzzle use 1 through 5 or tap the lines. Tap a selected line again to remove it. All five-line orderings that pass the specified per-batch and final checks are accepted. The clock measures playing time. There is no deadline.
 
-## Take another trip
+## Play again
 
-There are **100 distinct tasks**, ten per chapter. Each trip draws one task from each chapter. Several tasks also have multiple sets of numbers. Every ten trips use each task once, and the first draw in a new cycle avoids the last draw in the previous one. Starting a trip counts as a draw even if you leave it unfinished.
+Each game has **ten puzzles**, one from each chapter. After opening the door, choose **Play again** for a fresh set. To start over sooner, select **New game** and confirm. Your clock, answers, hints and ticket stubs reset.
 
-Open **New trip** to see the chapter record. A filled dot marks a distinct task you have solved. Select **Stay here** to return to the current puzzle or **Start new trip** to replace the current tickets and report. Solved tasks keep their dots across trips. Visiting the same task with new numbers does not count twice.
+The question bank has 100 puzzles. Each chapter shuffles its ten puzzles and deals each one once before reshuffling. Even across shuffles, at least five other games separate repeats. Starting a game counts as a draw, even if you leave it unfinished.
 
-The browser saves your draw, solved tasks and ticket numbers locally when storage is available. Reloading resumes the trip. The online and offline versions keep separate saves. Opening another copy, changing browsers or clearing site data may start a new save. A saved trip from the first Houtong release can continue with its original ten problems when opened at the same location.
+When browser storage is available, you can refresh this tab during a game and keep your progress. Export the learning report before leaving the finish screen. The browser keeps the order of upcoming puzzles between games without keeping a running score. The online and offline versions use separate queues.
 
 ## Write a training loop
 
