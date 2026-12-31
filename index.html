@@ -363,21 +363,9 @@ pre{font-size:clamp(10.5px,3vw,13px);padding:10px 8px 10px 0}pre .num{width:24px
 
 .journey{display:flex;align-items:center;gap:clamp(15px,2vw,30px);width:34%;min-width:320px}
 .journey .progress{order:0;width:auto;flex:1}
-#trips{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--jade);font:700 14px var(--sans);border:1px solid #537965;border-radius:5px;background:var(--grain),#f4edd4;box-shadow:0 2px #a4a082,inset 0 0 0 2px #fffbeb;padding:0 11px;min-height:39px;white-space:nowrap;flex-shrink:0}
-#trips:hover{color:#912f1b;border-color:#a44b31;background-color:#fff5de}
-#modal:has(.book){width:min(94vw,520px);max-height:93svh}
-.book{padding:13px 16px;border:1px solid #a58456;border-radius:6px;background:var(--grain),#fff9e9;box-shadow:inset 0 0 0 3px #f9ecce}
-.bookHead,.bookHead span,.punchRow,.punches{display:flex;align-items:center}
-.bookHead{justify-content:space-between;margin:0 0 7px;padding:0 0 9px;border-bottom:1px dashed #b79768;font:700 17px var(--serif)}
-.bookHead span{gap:8px}
-.bookHead strong{font:500 15px var(--mono);color:#913019}
-.punchRow{color:#433923;font-size:13px;gap:9px;min-height:26px}
-.punchRow b,.punchRow small{font:500 12px var(--mono);color:#6b523a}
-.punchRow small{text-align:right;min-width:38px}
-.punches{gap:4px;margin-left:auto}
-.punches i{height:10px;width:10px;border:1px solid #aa936b;border-radius:50%;background:#f6e7c7}
-.punches .punched{background:#1b6352;border-color:#165544;box-shadow:inset 0 0 0 1px #c8dfc5}
-#modal .bookNote{font-size:14px}
+#newGame{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--jade);font:700 14px var(--sans);border:1px solid #537965;border-radius:5px;background:var(--grain),#f4edd4;box-shadow:0 2px #a4a082,inset 0 0 0 2px #fffbeb;padding:0 11px;min-height:39px;white-space:nowrap;flex-shrink:0}
+#newGame:hover{color:#912f1b;border-color:#a44b31;background-color:#fff5de}
+#newGame[hidden]{display:none}
 .goal code,.choice,.block{word-break:normal;overflow-wrap:anywhere}
 .goal code{min-width:0;white-space:pre-wrap}
 .notice pre{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -386,30 +374,15 @@ pre{font-size:clamp(10.5px,3vw,13px);padding:10px 8px 10px 0}pre .num{width:24px
 @media(max-width:940px){
  .journey{order:3;min-width:0;width:100%;gap:16px}
  .journey .progress{width:auto;min-width:0}
- #trips{min-height:34px;font-size:13px}
+ #newGame{min-height:34px;font-size:13px}
 }
 @media(max-width:600px){
  .journey{gap:12px}
  .journey .progress{gap:6px;display:block}
  .journey .counter{font-size:11px;letter-spacing:1px}
  .journey #bars{margin-top:6px}
- #trips{font-size:12px;gap:5px;min-height:36px;padding:0 9px}
- .book{padding:11px}
- .bookHead{font-size:15px}
- .bookHead strong{font-size:13px}
- .punchRow{font-size:12px;gap:6px}
- .punches{gap:3px}
- .punches i{height:8px;width:8px}
- .punchRow small{min-width:32px;font-size:11px}
+ #newGame{font-size:12px;gap:5px;min-height:36px;padding:0 9px}
 }
-@media(max-width:375px){
- .punches{gap:2px}
- .punches i{width:6px;height:6px}
- .punchRow{gap:4px;font-size:11px}
- .punchRow b{font-size:10px}
- #modal:has(.book){padding:12px}
-}
-
 </style>
 <script id="licenses" type="text/plain">Fraunces
 Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
@@ -702,7 +675,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="app">
 <header>
   <div id="brand" aria-label="Tensor Escape"></div>
-  <div class="journey"><div class="progress"><div class="counter"><span id="progname"></span><b id="prognum"></b></div><div id="bars"></div></div><button id="trips" aria-haspopup="dialog"></button></div>
+  <div class="journey">
+    <div class="progress" id="progress" role="progressbar" aria-label="Puzzles completed" aria-valuemin="0" aria-valuemax="10">
+      <div class="counter"><span>Progress</span><b id="prognum"></b></div>
+      <div id="bars"></div>
+    </div>
+    <button id="newGame" aria-haspopup="dialog"></button>
+  </div>
   <div class="headtools">
     <div class="clock"><span id="clockicon"></span><time id="clock">00:00</time></div>
     <button class="small" id="audio"></button><button class="small" id="help"></button>
@@ -811,105 +790,99 @@ const mailArt='<svg aria-hidden="true" class="mailArt" viewBox="0 0 44 32" width
  '<circle cx="22" cy="18" r="5.1" fill="#ac361e"/><circle cx="22" cy="18" r="3.1" fill="none" stroke="#ed8d50" stroke-width="1"/>'+
  '</g></svg>';
 
-// Each slot draws one exercise without replacement. The slot order follows the five stops.
-const subjects=['Indexing','Scores & axes','Tensor shapes','DataLoader','Image transforms','Neural networks','Autograd','Training loops','Saving models','Inference'];
-let puzzles,data;
-function draw(previous,legacy=false){
- const remaining=[],picks=[],examples=[];
- bank.pool.forEach((chapter,i)=>{
-   const old=previous?.picks[i];
-   let pile=previous?.remaining[i]?.slice()||[];
-   if(!pile.length){
-     pile=shuffle(chapter.map((_,k)=>k));
-     // Don't start a new cycle with the exercise just played. Keep the original
-     // question available for the rest of the first cycle, including saved games.
-     const avoid=old??0;
-     if(pile[0]===avoid){
-       const other=1+Math.floor(Math.random()*(pile.length-1));
-       [pile[0],pile[other]]=[pile[other],pile[0]];
-     }
-   }
-   const pick=legacy?0:pile[0];
-   picks.push(pick);
-   remaining.push(pile.filter(k=>k!==pick));
-   examples.push(Math.floor(Math.random()*chapter[pick].length));
+// Save only future question IDs between games. The current game belongs to one tab.
+const queueKey='tensor-escape-houtong-queue-v1';
+const gameKey='tensor-escape-houtong-active-v1';
+let puzzles,data,queues;
+function nextCycle(deck){
+ // An item can move forward by at most four places. Even across a shuffle,
+ // at least five other games come between appearances of the same puzzle.
+ const pool=deck.slice();
+ return deck.map(()=>pool.splice(Math.floor(Math.random()*Math.min(5,pool.length)),1)[0])
+}
+function validQueues(list){
+ return Array.isArray(list)&&list.length===bank.pool.length&&bank.pool.every((chapter,i)=>{
+   const q=list[i],n=chapter.length;
+   return Array.isArray(q)&&q.length>=n&&q.length<2*n&&
+     q.every(id=>Number.isInteger(id)&&id>=0&&id<n)&&new Set(q.slice(-n)).size===n
+ })
+}
+function draw(){
+ let oldPicks;
+ try{
+   const stored=JSON.parse(localStorage.getItem(queueKey));
+   if(validQueues(stored))queues=stored;
+   // When upgrading, avoid immediately repeating the last set of puzzles.
+   if(!queues)oldPicks=JSON.parse(localStorage.getItem('tensor-escape-houtong-1934-1'))?.picks
+ }catch(e){} // Local files and private browsers may restrict storage.
+ if(!queues)queues=bank.pool.map((chapter,i)=>{
+   const ids=shuffle(chapter.map((_,k)=>k));
+   if(ids[0]===oldPicks?.[i])ids.push(ids.shift());
+   return ids
  });
- return {trip:(previous?.trip||0)+1,remaining,picks,examples,stamps:previous?.stamps.slice()||Array(10).fill(0)}
+ const picks=queues.map((queue,i)=>{
+   // Prepare the next cycle while the complete current deck is still available.
+   if(queue.length===bank.pool[i].length)queue.push(...nextCycle(queue));
+   return queue.shift()
+ });
+ try{localStorage.setItem(queueKey,JSON.stringify(queues))}catch(e){}
+ const examples=picks.map((id,i)=>Math.floor(Math.random()*bank.pool[i][id].length));
+ return {picks,examples}
 }
 function setQuestions(state){
  puzzles=bank.pool.map((chapter,i)=>chapter[state.picks[i]][state.examples[i]]);
  data={torch:bank.torch,observations:puzzles.slice(0,9).map(q=>q.tests),loops:puzzles[9].tests};
 }
-function restoreTrip(state){
- if(!state||state.orders?.length!==10||state.pins?.length!==4||state.solved?.length!==10)return null;
- if(state.v===3){
-   if(!state.start&&!state.solved.some(Boolean)&&!state.hinted.some(Boolean)&&!state.wrong.some(Boolean)){
-     const first=fresh();
-     first.sound=state.sound??true;first.mailRead=state.mailRead||first.mailRead;
-     return first
-   }
-   Object.assign(state,draw(null,true),{v:4});
-   state.solved.forEach((yes,i)=>{if(yes)state.stamps[i]=1});
- }
- if(state.v!==4||!Number.isSafeInteger(state.trip)||state.trip<1)return null;
+function resumeGame(){
+ let state;
+ try{state=JSON.parse(sessionStorage.getItem(gameKey))}catch(e){return null}
+ if(!state||state.escaped||state.pins?.length!==4||state.solved?.length!==bank.pool.length)return null;
  const valid=bank.pool.every((group,i)=>{
-   const exercise=group[state.picks?.[i]]?.[state.examples?.[i]], pile=state.remaining?.[i];
-   return exercise&&Array.isArray(pile)&&pile.length<=9&&new Set(pile).size===pile.length&&
-     pile.every(k=>Number.isInteger(k)&&group[k]&&k!==state.picks[i])&&
-     Number.isInteger(state.stamps?.[i])&&state.orders[i]?.length===exercise.opts.length;
+   const exercise=group[state.picks?.[i]]?.[state.examples?.[i]];
+   return exercise&&state.orders?.[i]?.length===exercise.opts.length
  });
- return valid?state:null;
+ return valid?state:null
 }
-function stamped(mask){return mask.toString(2).split('1').length-1}
-function totalStamps(){return s.stamps.reduce((n,mask)=>n+stamped(mask),0)}
-function tripBook(){
- const rows=subjects.map((subject,k)=>{
-   const i=puzzles.findIndex(q=>q.ch===k+1),mask=s.stamps[i];
-   const marks=bank.pool[i].map((group,j)=>'<i class="'+(mask&(1<<j)?'punched':'')+'" title="'+esc(group[0].name)+'"></i>').join('');
-   return '<div class="punchRow"><b>'+pad(k+1)+'</b><span>'+subject+'</span><div class="punches" aria-hidden="true">'+marks+'</div><small>'+stamped(mask)+'/10</small></div>'
- }).join('');
- return '<section class="book"><div class="bookHead"><span>'+icon('ticket',19)+'Puzzle record</span><strong>'+totalStamps()+' / 100</strong></div>'+rows+'</section>'
+function playAgain(){
+ s=fresh(s.sound);setQuestions(s);
+ selected=err=-1;special=hintOpen=false;comment=null;
+ $('toast').classList.remove('visible');$('modal').close();save();render();
+ window.scrollTo(0,0)
 }
 function restart(){
- const warning=s.escaped?'Your current learning report will be replaced.':s.start?'This ends your current trip and clears its ticket stubs.':'Your current puzzle set will be replaced.';
- modal('Next train to Ruifang',
- '<p>Trip <b>'+pad(s.trip+1)+'</b> draws ten puzzles, one per chapter. Each chapter cycles through all ten tasks before any repeats.</p>'+tripBook()+
- '<p class="bookNote">'+warning+' You keep credit for every distinct puzzle solved.</p>'+
- '<div class="dialogBtns"><button id="cancel" class="soft">Stay here</button><button id="confirm" class="primary">'+icon('ticket')+'Start new trip</button></div>');
+ modal('Start a new game?',
+ '<p>You’ll get ten new puzzles, one from each chapter. Your timer, answers and ticket stubs will reset.</p>'+
+ '<div class="dialogBtns"><button id="cancel" class="soft">Keep playing</button><button id="confirm" class="primary">'+icon('undo')+'New game</button></div>');
  action('cancel',()=>$('modal').close());
- action('confirm',()=>{
-   const previous=s;
-   s=fresh(previous);setQuestions(s);
-   selected=err=-1;special=hintOpen=false;comment=null;
-   $('toast').classList.remove('visible');$('modal').close();save();render();
-   window.scrollTo(0,0)
- })
+ action('confirm',playAgain)
 }
 
-
-const $=id=>document.getElementById(id), B='tensor-escape-houtong-1934-1';
+const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const fmt=n=>pad(Math.floor(n/60))+':'+pad(n%60);
 function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const coords=[[16,16],[25,63],[69,22],[87,60],[49.2,60]];
 let canSave=true,ctx,toastId;
-function fresh(previous){
- const plan=draw(previous);
+function fresh(sound=true){
+ const plan=draw();
  let perm=shuffle([0,1,2,3]);
  if(perm.join('')==='0123')perm.reverse();
  const orders=bank.pool.map((chapter,i)=>shuffle(chapter[plan.picks[i]][plan.examples[i]].opts.map((_,k)=>k)));
- return {v:4,...plan,room:0,orders,solved:Array(10).fill(false),hinted:Array(10).fill(false),
+ return {...plan,room:0,orders,solved:Array(10).fill(false),hinted:Array(10).fill(false),
    wrong:Array(10).fill(0),tried:Array(10).fill(-1),seq:[],pins:shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4),
-   perm,code:'',attempts:0,start:false,seconds:0,bonus:previous?.bonus||false,mailRead:[false,false],
-   escaped:false,sound:previous?.sound??true,waiting:-1}
+   perm,code:'',attempts:0,start:false,seconds:0,bonus:false,mailRead:[false,false],
+   escaped:false,sound,waiting:-1}
 }
-let s;
-try{s=restoreTrip(JSON.parse(localStorage.getItem(B)))}catch(e){canSave=false}
-if(!s)s=fresh();
+let s=resumeGame()||fresh();
 setQuestions(s);
 if(!Array.isArray(s.mailRead))s.mailRead=[false,false];
-function save(){try{localStorage.setItem(B,JSON.stringify(s))}catch(e){canSave=false}}
+function save(){
+ try{
+   if(s.escaped)sessionStorage.removeItem(gameKey);
+   else sessionStorage.setItem(gameKey,JSON.stringify(s))
+ }catch(e){canSave=false}
+}
 let hintOpen=false,selected=-1,err=-1,comment=null,special=false;
 const nameOf=i=>rooms[i][0];
 const complete=i=>s.solved[2*i]&&s.solved[2*i+1];
@@ -944,14 +917,15 @@ function setKeys(){
 }
 function header(){
  $('brand').innerHTML=emblem+'<div><div class="word">The Last Train</div><div class="sub">'+(s.escaped?'Ruifang':'Houtong')+', Taiwan &nbsp;·&nbsp; 1934</div></div>';
- $('trips').innerHTML=icon('ticket',18)+'New trip';
- tipButton('trips','New trip · '+totalStamps()+' of 100 distinct puzzles solved');
- $('progname').textContent='Trip '+pad(s.trip)+' · Solved';$('prognum').textContent=pad(cleared())+' / 10';
+ $('newGame').hidden=s.escaped;
+ $('newGame').innerHTML=icon('undo',17)+'New game';
+ $('prognum').textContent=cleared()+' / 10';
+ $('progress').setAttribute('aria-valuenow',cleared());
  $('bars').innerHTML=s.solved.map((ok,i)=>'<i class="'+(ok?'yes':'')+'" title="'+esc(puzzles[i].name)+'"></i>').join('');
  $('clockicon').innerHTML=icon('clock',19);clock();
  $('audio').innerHTML=icon(s.sound?'audio':'silent',19);tipButton('audio',s.sound?'Mute sounds':'Enable sounds');
- $('help').innerHTML=icon('help',20);tipButton('help','Guide & restart');
- $('foot').innerHTML=icon('code',16)+'PyTorch '+esc(data.torch)+' · Offline puzzles · '+(canSave?'Autosave on':'Saving unavailable');setKeys();
+ $('help').innerHTML=icon('help',20);tipButton('help','How to play');
+ $('foot').innerHTML=icon('code',16)+'PyTorch '+esc(data.torch)+' · '+(s.escaped?'Game complete':canSave?'Progress saved in this tab':'Saving unavailable');setKeys();
 }
 function go(i){
  $('toast').classList.remove('visible');
@@ -1094,7 +1068,7 @@ function checkAnswer(){
  }
  begin();hintOpen=false;
  if(ok){
-   s.solved[i]=true;s.stamps[i]|=1<<s.picks[i];s.tried[i]=selected;s.waiting=i;err=-1;comment=null;special=false;$('toast').classList.remove('visible');
+   s.solved[i]=true;s.tried[i]=selected;s.waiting=i;err=-1;comment=null;special=false;$('toast').classList.remove('visible');
    beep('ok');save();render();focusTask()
  }else{
    comment={msg,detail};s.wrong[i]++;beep('fail');save();question(i);revealEnd();
@@ -1199,8 +1173,17 @@ function statInfo(){
  return '<div class="stats">'+[[direct+'/10','First try'],[hints,'Hints used'],[fmt(s.seconds),'Time']].map(([v,l])=>'<div class="stat"><b>'+v+'</b>'+l+'</div>').join('')+'</div>'
 }
 function report(){
- $('terminal').innerHTML='<div class="bar"><span class="tag">'+icon('flag')+'Arrived in Ruifang'+'</span><span class="chip">10 / 10</span></div><div class="terminalBody"><h1>'+'You made it to Grandpa’s!'+'</h1>'+statInfo()+'<p class="subtitle">'+(totalStamps()===100?'All 100 puzzles solved! Your ticket book is full. You can take another trip to practice.':'You’ve solved '+totalStamps()+' of 100 distinct puzzles. Your next trip brings ten different tasks.')+'</p><button id="report" class="soft">'+icon('eye')+'Learning report'+'</button><div class="report box" style="padding:16px"><b>'+'Bonus · Write your own loop'+'</b><div class="subtitle">'+'Download the file and write train_epoch in VS Code. Run it with PyTorch and bring the code back here.'+'</div><button id="download" class="textbtn">'+icon('download',16)+' training_mission.py</button>'+(s.bonus?note('pass','Coding challenge complete!'):'<input id="token" autocomplete="off" maxlength="14" placeholder="MISO-####" aria-label="Bonus code"><button class="soft" id="submitBonus">'+'Verify code'+'</button>')+'</div><div class="actions"><button id="again" class="primary">'+icon('undo')+'Start another trip'+'</button></div></div>';
- action('report',()=>review());action('again',restart);action('download',()=>download('training_mission.py',bonusPython,'text/plain'));
+ $('terminal').innerHTML=
+   '<div class="bar"><span class="tag">'+icon('flag')+'Arrived in Ruifang</span><span class="chip">10 / 10</span></div>'+
+   '<div class="terminalBody"><h1>You made it to Grandpa’s!</h1>'+statInfo()+
+   '<p class="subtitle">Grandpa left a note for you. Open the envelope below the print, then see how you did or play again.</p>'+
+   '<button id="report" class="soft">'+icon('eye')+'Learning report</button>'+
+   '<div class="report box" style="padding:16px"><b>Bonus · Write your own loop</b>'+
+   '<div class="subtitle">Download the file and write train_epoch in VS Code. Run it with PyTorch and bring the code back here.</div>'+
+   '<button id="download" class="textbtn">'+icon('download',16)+' training_mission.py</button>'+
+   (s.bonus?note('pass','Coding challenge complete!'):'<input id="token" autocomplete="off" maxlength="14" placeholder="MISO-####" aria-label="Bonus code"><button class="soft" id="submitBonus">Verify code</button>')+
+   '</div><div class="actions"><button id="again" class="primary">'+icon('undo')+'Play again</button></div></div>';
+ action('report',review);action('again',playAgain);action('download',()=>download('training_mission.py',bonusPython,'text/plain'));
  action('submitBonus',()=>{if($('token').value.trim().toUpperCase()===bonusKey){s.bonus=true;save();beep('ok');report()}else announce(('Check the code printed by the Python program.'))})
 }
 const status=i=>!s.solved[i]?'Pending':s.hinted[i]?'With hint':s.wrong[i]?'Retried':'First try';
@@ -1213,19 +1196,26 @@ function modal(heading,body){
  if(!el.open)el.showModal();el.scrollTop=0;action('close',()=>el.close())
 }
 function review(){
- modal('Trip '+pad(s.trip)+' · Learning report','<div style="margin-top:16px">'+statInfo()+'</div><p>'+'Across all trips you’ve solved '+totalStamps()+' of 100 distinct puzzles.'+'</p>'+puzzles.map((q,i)=>'<div class="detail"><b>'+pad(q.ch)+' · '+esc(q.name)+'</b><span>'+status(i)+'</span></div>').join('')+'<div class="dialogBtns"><button class="soft" id="saveReport">'+icon('download')+'Export report'+'</button></div>');
- action('saveReport',()=>download('last-train-trip-'+pad(s.trip)+'-report.txt','Tensor Escape / The Last Train · Houtong to Ruifang · Trip '+pad(s.trip)+' · '+totalStamps()+'/100 distinct puzzles · '+fmt(s.seconds)+'\n'+puzzles.map((q,i)=>'CH. '+pad(q.ch)+'  '+q.name+'  '+q.tag+'  '+status(i)+'  '+'misses'+' '+s.wrong[i]).join('\n')+'\nPython bonus: '+(s.bonus?'complete':'pending')+'\n','text/plain;charset=utf-8'))
+ const chapters=puzzles.map((q,i)=>({...q,result:status(i),misses:s.wrong[i]})).sort((a,b)=>a.ch-b.ch);
+ const rows=chapters.map(q=>'<div class="detail"><b>'+pad(q.ch)+' · '+esc(q.name)+'</b><span>'+q.result+'</span></div>').join('');
+ modal('Learning report','<div style="margin-top:16px">'+statInfo()+'</div>'+rows+
+   '<p>Export your results before you play again or leave this page.</p>'+
+   '<div class="dialogBtns"><button class="soft" id="saveReport">'+icon('download')+'Export report</button></div>');
+ action('saveReport',()=>download('last-train-report.txt',
+   'The Last Train · Houtong to Ruifang · '+fmt(s.seconds)+'\n'+
+   chapters.map(q=>'CH. '+pad(q.ch)+'  '+q.name+'  '+q.tag+'  '+q.result+'  Misses '+q.misses).join('\n')+
+   '\nPython bonus: '+(s.bonus?'complete':'pending')+'\n','text/plain;charset=utf-8'))
 }
 
 function guide(){
  modal('How to catch the train',
  '<p><b>You’re Miso, the station cat.</b> It’s 1934 in Houtong, Taiwan. Aunt Mei sent you two railway prints from Tokyo. One hangs in the ticket office. You’re taking the other to Grandpa in Ruifang on the last train.</p><p>The office door has clicked shut. The stationmaster left the code on four ticket stubs pinned to the first print. Choose a pin or a ticket below your portrait. Solve two PyTorch puzzles to earn each stub.</p>'+
- '<p>Each trip draws one task from each of the ten chapters. Open <b>New trip</b> to view your record or draw a fresh set. Reloading resumes your current trip.</p>'+
+ '<p>Each game has ten puzzles, one per chapter. Choose <b>New game</b> to start over. After you catch the train, <b>Play again</b> gives you a fresh set.</p>'+
  '<p>Pick the code that fits the blank or predict the output. Open <b>View tests</b> to see the inputs and requirements for free. Then press <b>Run tests</b>. Only the Hint button counts as a hint.</p>'+
  '<p>Select the lock on the painted carriage. Finish the last two puzzles. Enter one digit per stub, following the order over the keypad from left to right.</p>'+
- '<p>These snippets assume PyTorch is imported as <code>torch</code>, with <code>nn</code> and <code>DataLoader</code> available. The game checks recorded results from PyTorch '+esc(data.torch)+' offline. Your progress stays in this browser. There is no time limit.</p>'+
+ '<p>These snippets assume PyTorch is imported as <code>torch</code>, with <code>nn</code> and <code>DataLoader</code> available. The game checks recorded results from PyTorch '+esc(data.torch)+' offline. You can refresh this tab while you play. There is no time limit.</p>'+
  '<div class="extras"><button class="textbtn" id="download">'+icon('download',16)+'training_mission.py</button><button class="textbtn" id="credits">Art &amp; sources</button></div>'+
- '<div class="dialogBtns"><button class="soft" id="reset">'+icon('undo')+'New trip</button><button class="primary" id="resume">Return to game</button></div>')
+ '<div class="dialogBtns">'+(s.escaped?'':'<button class="soft" id="reset">'+icon('undo')+'New game</button>')+'<button class="primary" id="resume">Return to game</button></div>')
  action('download',()=>download('training_mission.py',bonusPython,'text/plain'));action('resume',()=>$('modal').close());action('reset',restart);
  action('credits',()=>openGallery(s.escaped?1:0));
 }
@@ -1238,7 +1228,7 @@ function render(){
 }
 const stationURL=$('station').getAttribute('src');
 action('audio',()=>{s.sound=!s.sound;beep();save();header()});
-action('help',guide);action('trips',restart);
+action('help',guide);action('newGame',restart);
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||$('modal').open||s.escaped)return;
  const key=e.key.toLowerCase();
