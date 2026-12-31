@@ -8,6 +8,12 @@ The office door clicks shut just as you’re leaving. Can you solve ten PyTorch 
 
 Select **Read Aunt Mei’s letter** below the print. Look for a new envelope from **Grandpa** when you reach Ruifang. You can reopen either letter there. The ten puzzles follow *PyTorch from Tensors to Inference*.
 
+## Language
+
+Use the globe menu to choose **English**, **繁體中文** or **日本語**. You can switch while solving a puzzle, reading a letter or reviewing a test. Your answers and progress stay in place. The browser remembers the language you select when local storage is available.
+
+[Play in English](https://mimihuang.github.io/pytorch-practice/?lang=en) · [繁體中文](https://mimihuang.github.io/pytorch-practice/?lang=zh-Hant) · [日本語](https://mimihuang.github.io/pytorch-practice/?lang=ja)
+
 ## How to play
 
 1. [Open the game](https://mimihuang.github.io/pytorch-practice/) in your browser. It’s free to play and requires no account. To play offline, extract the ZIP and open `The-Last-Train-Houtong.html` in a browser.

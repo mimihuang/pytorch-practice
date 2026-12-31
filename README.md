@@ -31,9 +31,11 @@ Thank you, ChatGPT, for working through the PyTorch exercises with me and helpin
 
 Houtong, Taiwan, 1934. You’re Miso, a station cat with Grandpa’s birthday present tucked under one paw. The ticket office door has locked behind you. Can you solve ten PyTorch puzzles, piece together the door code from your ticket stubs and catch the last train to Ruifang?
 
-**[Play online](https://mimihuang.github.io/pytorch-practice/)** · [Download for offline play (ZIP)](the-last-train/The-Last-Train-Houtong.zip?raw=true) · [How to play](the-last-train/) · [Bonus coding exercise](the-last-train/training_mission.py)
+**Play online**  [English](https://mimihuang.github.io/pytorch-practice/?lang=en) · [繁體中文](https://mimihuang.github.io/pytorch-practice/?lang=zh-Hant) · [日本語](https://mimihuang.github.io/pytorch-practice/?lang=ja)
 
-Play for free in your browser. You don’t need an account or a Python installation. Each game draws ten puzzles, one from each chapter of the [lecture notes](lecture-notes/PyTorch-Basic-lecturenote.pdf). When you reach Ruifang, check your results and choose **Play again** for a fresh set.
+[Download for offline play (ZIP)](the-last-train/The-Last-Train-Houtong.zip?raw=true) · [How to play](the-last-train/) · [Bonus coding exercise](the-last-train/training_mission.py)
+
+Play for free in your browser. Use the globe menu to switch languages without losing your progress. You don’t need an account or a Python installation. Each game draws ten puzzles, one from each chapter of the [lecture notes](lecture-notes/PyTorch-Basic-lecturenote.pdf). When you reach Ruifang, check your results and choose **Play again** for a fresh set.
 
 [![Miso’s first puzzle in The Last Train, with four clues on a railway print and a PyTorch tensor slicing challenge](the-last-train/preview.png)](https://mimihuang.github.io/pytorch-practice/)
 
