@@ -17,4 +17,12 @@ Small hands-on exercises for learning PyTorch.
 
 ## Acknowledgments
 
+I started these exercises to prepare for [Stanford CS336](https://cs336.stanford.edu/). Thank you to the authors of PyTorch’s [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) for guiding my first steps.
+
+- **Dataset** — [Han Xiao, Kashif Rasul and Roland Vollgraf (2017)](https://arxiv.org/abs/1708.07747) created [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) at Zalando Research. The capstone and lecture notes use its images and labels. [MIT license, © 2017 Zalando SE](lecture-notes/practice/FASHION-MNIST-LICENSE.txt).
+- **Code and figures** — Thank you to the contributors behind [Python](https://docs.python.org/3/), [PyTorch](https://pytorch.org/), [TorchVision](https://github.com/pytorch/vision), [NumPy](https://numpy.org/) and [Matplotlib](https://matplotlib.org/).
+- **Study tools** — The examples run in [VS Code](https://code.visualstudio.com/docs/python/python-tutorial) or [Google Colab](https://colab.research.google.com/) with [Jupyter](https://jupyter.org/) and [IPython](https://ipython.org/). The PDF was typeset with [LaTeX](https://www.latex-project.org/).
+
+See [Appendix D](lecture-notes/Lecture-Notes.md#appendix-d--credits-and-references) for the full references, including [Attention Is All You Need](https://arxiv.org/abs/1706.03762) for the attention-head exercise.
+
 Thank you, ChatGPT, for working through the PyTorch exercises with me and helping me write these lecture notes.

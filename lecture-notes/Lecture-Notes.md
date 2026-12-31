@@ -18,6 +18,7 @@ A first course for Python programmers
 - [Appendix A | From features to attention heads](#appendix-a--from-features-to-attention-heads)
 - [Appendix B | Inside the image files](#appendix-b--inside-the-image-files)
 - [Appendix C | Worked answers](#appendix-c--worked-answers)
+- [Appendix D | Credits and references](#appendix-d--credits-and-references)
 
 ## Before you begin
 
@@ -963,7 +964,7 @@ python 09_save_load/predict.py -2 1
 
 ## 10 A Fashion-MNIST Classifier
 
-The final task is to recognize an item of clothing from a grayscale image. You will inspect a few images, follow a batch through the network, save the weights that perform best on a validation set, and use a separate program to predict the class of a new image.
+Train a classifier on Zalando Research’s [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) dataset, introduced by [Han Xiao, Kashif Rasul and Roland Vollgraf (2017)](https://arxiv.org/abs/1708.07747). Inspect the images, follow a batch through the network, save the best validation checkpoint and predict a new image in a separate program.
 
 **Official tutorial** [Quickstart](https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html) · **Folder** `10_fashion_mnist`
 
@@ -1011,7 +1012,7 @@ plt.axis("off")
 plt.show()
 ```
 
-![The first six Fashion-MNIST training images with their supplied labels. Source: Zalando Research.](figures/samples-print.png)
+![The first six training images and their labels from Zalando Research’s Fashion-MNIST.](figures/samples-print.png)
 
 The tensor has shape `[1, 28, 28]`. Calling `squeeze(0)` removes the single channel for display and gives `imshow` the two-dimensional grid it expects for grayscale. The fixed range makes the same brightness mean the same thing in every image. The downloaded data use integer IDs. The list `dataset.classes` gives each ID a name.
 
@@ -1263,7 +1264,7 @@ plt.axis("off")
 
 `unsqueeze(0)` adds a batch dimension for the model. Later, `squeeze(0)` removes the image's single channel for display. The variable `image` itself stays three-dimensional.
 
-![Examples from the saved classifier. The top line gives the dataset label. The second line gives the prediction.](figures/predictions.png)
+![Fashion-MNIST test images from Zalando Research. Each dataset label appears above the model’s prediction.](figures/predictions.png)
 
 The script also saves the figure as `prediction_1.png` for index 1. Use the indices printed below the examples to inspect a correct prediction and a mistake. The specific mistakes can change when you train again.
 
@@ -1307,7 +1308,7 @@ A classifier that guesses uniformly among ten labels has expected accuracy 10%. 
 
 ## Appendix A | From features to attention heads
 
-The examples in this appendix extend the shape operations from Chapter 3 to sequence models. Run `appendix_a.py`. For a reference on shape changes, see [Tensor Views](https://docs.pytorch.org/docs/stable/tensor_view.html).
+Run `appendix_a.py` to apply Chapter 3 to multi-head attention ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762), Section 3.2.2). See [Tensor Views](https://docs.pytorch.org/docs/stable/tensor_view.html) for the shape operations.
 
 ### Split one axis, then swap two axes
 
@@ -1613,3 +1614,31 @@ Our criterion is validation accuracy after five epochs. The full ZIP contains th
 **My choice is 0.1 for this budget.** At epoch 5 it leads 0.01 by 3.83 percentage points. It also falls from 86.77% at epoch 4 to 85.80% at epoch 5. I would try 0.05 next and repeat the comparison over several seeds to see how often that lead holds.
 
 **Look at the labels.** At rate 1.0, the classifier predicted Bag on 5,925 of 6,000 images and Sandal on the other 75. Uniform guessing would give roughly 600 predictions per class. Accuracy alone hid a strong preference for a single label.
+
+## Appendix D | Credits and references
+
+### The dataset and the figures
+
+Han Xiao, Kashif Rasul and Roland Vollgraf (2017). [Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms](https://arxiv.org/abs/1708.07747). arXiv:1708.07747.
+
+[Zalando Research](https://github.com/zalandoresearch/fashion-mnist) provides the images, labels and archive checksums used in Chapter 10 and Appendix B. The cover recolors the first six training images. Figure 10.1 shows them in grayscale. Figure 10.3 pairs test images and their labels with predictions from the saved model.
+
+The [MIT license](https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE) for Fashion-MNIST credits Zalando SE (2017). Both course archives include the full notice in `practice/FASHION-MNIST-LICENSE.txt`.
+
+The training curves in Figure 10.2 and the learning-rate comparison in Figure C.1 come from runs of the supplied scripts. The full ZIP includes the measurements in `reference/history.csv` and `reference/learning_rates.csv`.
+
+### Tutorials and further reading
+
+Suraj Subramanian, Seth Juarez, Cassie Breviu, Dmitry Soshnikov and Ari Bornstein. [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html), PyTorch Tutorials. This series guided the progression from tensors to training and saving a model. Each chapter links to its corresponding lesson.
+
+[Stanford CS336, Language Modeling from Scratch](https://cs336.stanford.edu/), motivated these exercises. For the attention heads in Appendix A, see Ashish Vaswani et al. (2017), [Attention Is All You Need](https://arxiv.org/abs/1706.03762), Section 3.2.2.
+
+### Software and acknowledgments
+
+Adam Paszke et al. (2019). [PyTorch: An Imperative Style, High-Performance Deep Learning Library](https://arxiv.org/abs/1912.01703). NeurIPS. Chapter 10 also uses the [TorchVision](https://github.com/pytorch/vision) maintainers’ [FashionMNIST loader](https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.FashionMNIST.html) and [ToTensor transform](https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ToTensor.html).
+
+The figures use [NumPy](https://numpy.org/) and [Matplotlib](https://matplotlib.org/). See Charles R. Harris et al. (2020), [Array programming with NumPy](https://doi.org/10.1038/s41586-020-2649-2), and John D. Hunter (2007), [Matplotlib: A 2D Graphics Environment](https://doi.org/10.1109/MCSE.2007.55).
+
+The exercises use [Python](https://docs.python.org/3/). The setup guide covers [VS Code](https://code.visualstudio.com/docs/python/python-tutorial) and [Google Colab](https://colab.research.google.com/). The [Jupyter](https://jupyter.org/) notebook displays figures with [IPython](https://ipython.org/). The PDF uses [LaTeX](https://www.latex-project.org/) and [Latin Modern](https://ctan.org/pkg/lm). The diagrams use [DejaVu](https://dejavu-fonts.github.io/) type.
+
+Thank you, ChatGPT, for working through the PyTorch exercises with me and helping me write these lecture notes.
