@@ -1,14 +1,16 @@
 # Tensor Escape · The Last Train
 
+**[Play online](https://mimihuang.github.io/pytorch-practice/)** · [Download for offline play (ZIP)](The-Last-Train-Houtong.zip?raw=true)
+
 **Houtong, Taiwan · 1934.** You’re Miso, a station cat who writes PyTorch. Aunt Mei sent you two railway prints from Tokyo. The one with the green carriage hangs in the ticket office. The red train is a birthday gift for Grandpa in Ruifang.
 
 The office door clicks shut just as you’re leaving. Can you solve ten PyTorch puzzles, find the door code hidden in the first print and catch the last train to Grandpa’s?
 
 Select **Read Aunt Mei’s letter** below the print. Look for a new envelope from **Grandpa** when you reach Ruifang. You can reopen either letter there. The ten puzzles follow *PyTorch from Tensors to Inference*.
 
-## Play offline
+## How to play
 
-1. [Download the game (ZIP)](The-Last-Train-Houtong.zip?raw=true), extract it and open **The-Last-Train-Houtong.html** in a browser. If you cloned this repository, open the [HTML file](The-Last-Train-Houtong.html) directly from this folder. The HTML file works on its own. You can share it without the other files.
+1. [Open the game](https://mimihuang.github.io/pytorch-practice/) in your browser. It’s free to play and requires no account. To play offline, extract the ZIP and open `The-Last-Train-Houtong.html` in a browser.
 2. Select any numbered marker in the illustration or tap a ticket below your portrait. Solve two puzzles at each spot to collect a numbered stub. Open **View tests** for the input and output requirements. Choose an answer and press **Run tests**. Task details and test cases never cost a hint.
 3. With four stubs, select the lock on the painted carriage. Complete an inference task, arrange five lines of a training or validation loop, then read your ticket numbers in the order above the keypad.
 4. When you reach Ruifang, open **Learning report** to see which chapters deserve a second look. Export the report before restarting. The question mark opens the guide and restart controls.
@@ -21,7 +23,7 @@ There are **100 distinct tasks**, ten per chapter. Each trip draws one task from
 
 Open **New trip** to see the chapter record. A filled dot marks a distinct task you have solved. Select **Stay here** to return to the current puzzle or **Start new trip** to replace the current tickets and report. Solved tasks keep their dots across trips. Visiting the same task with new numbers does not count twice.
 
-The browser saves your draw, solved tasks and ticket numbers locally when storage is available. Reloading resumes the trip. Opening another copy, changing browsers or clearing site data may start a new save. A saved trip from the first Houtong release can continue with its original ten problems when opened at the same location.
+The browser saves your draw, solved tasks and ticket numbers locally when storage is available. Reloading resumes the trip. The online and offline versions keep separate saves. Opening another copy, changing browsers or clearing site data may start a new save. A saved trip from the first Houtong release can continue with its original ten problems when opened at the same location.
 
 ## Write a training loop
 

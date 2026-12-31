@@ -2,7 +2,7 @@
 
 Small hands-on exercises for learning PyTorch.
 
-[Lecture Notes](lecture-notes/) · [PDF](lecture-notes/PyTorch-Basic-lecturenote.pdf) · [Full course (ZIP)](lecture-notes/PyTorch-Basic-lecturenote.zip) · [Colab notebook](lecture-notes/Start-Here.ipynb)
+[Lecture Notes](lecture-notes/) · [PDF](lecture-notes/PyTorch-Basic-lecturenote.pdf) · [Full course (ZIP)](lecture-notes/PyTorch-Basic-lecturenote.zip) · [Colab notebook](lecture-notes/Start-Here.ipynb) · **[Play The Last Train](https://mimihuang.github.io/pytorch-practice/)**
 
 - [01. Tensors](01_tensors.py) — Read tensor shapes and select rows and columns.
 - [02. Batch Logits](02_batch_logits.py) — Compute class scores with matrix multiplication and broadcasting, then predict with `argmax`.
@@ -31,11 +31,11 @@ Thank you, ChatGPT, for working through the PyTorch exercises with me and helpin
 
 Houtong, Taiwan, 1934. You’re Miso, a station cat with Grandpa’s birthday present tucked under one paw. The ticket office door has locked behind you. Can you solve ten PyTorch puzzles, piece together the door code from your ticket stubs and catch the last train to Ruifang?
 
-**[Download the game (ZIP)](the-last-train/The-Last-Train-Houtong.zip?raw=true)** · [How to play](the-last-train/) · [Bonus coding exercise](the-last-train/training_mission.py)
+**[Play online](https://mimihuang.github.io/pytorch-practice/)** · [Download for offline play (ZIP)](the-last-train/The-Last-Train-Houtong.zip?raw=true) · [How to play](the-last-train/) · [Bonus coding exercise](the-last-train/training_mission.py)
 
-Unzip the folder and open `The-Last-Train-Houtong.html` in a browser. You can play offline without installing Python. Each trip draws one puzzle from each chapter of the [lecture notes](lecture-notes/). Choose **New trip** to track your progress through all 100 puzzles.
+Play for free in your browser. You don’t need an account or a Python installation. Each trip draws one puzzle from each chapter of the [lecture notes](lecture-notes/). Choose **New trip** to track your progress through all 100 puzzles.
 
-![Miso’s first puzzle in The Last Train, with four clues on a railway print and a PyTorch tensor slicing challenge](the-last-train/preview.png)
+[![Miso’s first puzzle in The Last Train, with four clues on a railway print and a PyTorch tensor slicing challenge](the-last-train/preview.png)](https://mimihuang.github.io/pytorch-practice/)
 
 ### Artwork and photograph
 
